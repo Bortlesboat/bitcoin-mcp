@@ -1,6 +1,6 @@
 {
   "name": "bitcoin-mcp",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "tool_count": 50,
   "tools": [
     {

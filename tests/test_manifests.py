@@ -1,5 +1,6 @@
 import ast
 import json
+import re
 from pathlib import Path
 
 
@@ -40,3 +41,14 @@ def test_tools_manifest_matches_standard_registered_tools() -> None:
     for tool_name in standard_tools:
         assert f"`{tool_name}`" in readme
         assert f"- {tool_name}:" in llms
+
+
+def test_manifest_versions_match_package_version() -> None:
+    pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    version = re.search(r'^version = "([^"]+)"', pyproject, re.MULTILINE).group(1)
+    server = json.loads((ROOT / "server.json").read_text(encoding="utf-8"))
+
+    assert json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))["version"] == version
+    assert json.loads((ROOT / "npm" / "package.json").read_text(encoding="utf-8"))["version"] == version
+    assert server["version"] == version
+    assert {package["version"] for package in server["packages"]} == {version}

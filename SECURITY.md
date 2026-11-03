@@ -12,12 +12,14 @@
 
 **Do NOT report security vulnerabilities through public GitHub issues.**
 
-Instead, please send an email to **security@bitcoinsapi.com** with the following information:
+Instead, report it privately with the **Report a vulnerability** button on this repository's [Security tab](https://github.com/Bortlesboat/bitcoin-mcp/security). Include:
 
 - Description of the vulnerability
 - Steps to reproduce
 - Potential impact
 - Suggested fix (if any)
+
+If you cannot use GitHub, email **security@bitcoinsapi.com** instead.
 
 ## Response Timeline
 
